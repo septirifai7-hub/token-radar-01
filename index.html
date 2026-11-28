@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Radar — Top 198 Pre-Token Protocols</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top">
+<h1>Token Radar</h1>
+<p class="sub">Top 198 pre-token protocols by implied value</p>
+<p class="formula" id="formula">Implied value = TVL &times; peer multiple &times; growth multiplier &times; maturity multiplier. A protocol records no token until its own record says otherwise.</p>
+<p class="meta" id="meta"></p>
+</header>
+<main id="board">
+<section class="filters" aria-label="Filters">
+<label>Search <input id="q" type="search" placeholder="Search name or slug" autocomplete="off"></label>
+<label>Category <select id="cat"><option value="">All categories</option></select></label>
+<label>Chain <select id="chain"><option value="">All chains</option></select></label>
+<label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+</section>
+<p class="count" id="count"></p>
+<p class="hint">Click a column header to sort. Click any row for that protocol's detail, farm steps and recomputed implied value.</p>
+<noscript><p class="err">Token Radar needs JavaScript to render the board from its data file.</p></noscript>
+<section id="detail" class="detail" hidden></section>
+<div class="tablewrap" id="tablewrap">
+<table id="tbl">
+<thead><tr>
+<th data-sort="rank">Rank</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
+<th>Chains</th><th data-sort="tvl_usd">TVL</th><th data-sort="change_7d">7d</th>
+<th data-sort="age_days">Age</th><th data-sort="implied_value_usd">Implied value</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<section class="model" id="model" aria-label="Value model"></section>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
