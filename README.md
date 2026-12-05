@@ -1,4 +1,4 @@
-# Launch Radar v2
+# Launch Radar v3
 
 Token launch radar for make.fun `token-radar-01`. Original implementation.
 
@@ -6,13 +6,18 @@ Token launch radar for make.fun `token-radar-01`. Original implementation.
   `dashboard/` and `screenshots/`, writes `dossier.json` via the vendored library.
 - `lib/model.ts` accounts for all 758 protocols in named lanes (193 ranked
   pre-token incl. 40/40 watchlist, 237 token recorded, 328 never ranked:
-  bridges / staked / wrapped / CEX), fits implied value on clean traded peers
-  (OLS log-mcap on log TVL + log chains blended with 15-nearest-peer median,
-  bounded growth term), blind-tests it two ways against a TVL×multiple
-  baseline, derives token odds from the peer record, and gives every row an
-  8-step farm plan with cost, minutes and transaction count per step.
-- Dashboard: sortable/filterable board, detail view with recomputation,
-  integrity and validation strips on the first screen. No network, no framework.
+  bridges incl. cross-chain, staked/wrapped/bridged-BTC forms, versioned
+  redeploys, CEXs), fits implied value on clean traded peers (OLS log-mcap on
+  log TVL + log chains capped at 5, plus a shrunk economic-group residual
+  offset, blended with the 15-nearest-peer median, bounded growth term),
+  blind-tests it two ways plus walk-forward against a TVL×multiple baseline,
+  derives token odds from a regularised logistic fit on the peer record
+  (size, age, growth, group rate; blind Brier-scored), and gives every row a
+  10-step farm plan with cost, minutes and transaction count per step plus a
+  net-EV waterfall.
+- Dashboard: one integrity/validation strip, sortable/filterable board,
+  detail view with recomputation, blind-miss band, nearest traded peers and
+  the costed waterfall. No network, no framework.
 
 Run locally: `MAKEFUN_OUTPUT_DIR=out node main.ts --input <snapshot.json>`
 Deterministic: two runs write identical bytes.

@@ -1,7 +1,8 @@
-// Launch Radar v2 entry (Node 22, standard library only, deterministic).
-// Reads the sealed snapshot, fits the value model on traded peers, ranks every
-// clean pre-token protocol, writes board.json + data.js, copies dashboard/ and
-// screenshots/, then writes dossier.json with the vendored make.fun library.
+// Launch Radar v3 entry (Node 22, standard library only, deterministic).
+// Reads the sealed snapshot, fits the value and odds models on traded peers,
+// ranks every clean pre-token protocol, writes board.json + data.js, copies
+// dashboard/ and screenshots/, then writes dossier.json with the vendored
+// make.fun library.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,8 +62,8 @@ if (Buffer.byteLength(dossier) > 1572864) {
   process.stderr.write('launch radar: dossier over 1.5 MiB gate cap\n');
   process.exit(1);
 }
-const v = radar.meta.validation, l = radar.meta.lanes;
+const v = radar.meta.validation, o = radar.meta.odds_validation, l = radar.meta.lanes;
 process.stdout.write(
   `launch radar: ${l.total} protocols = ${l.board} ranked pre-token (watchlist ${radar.meta.watchlist_covered}/${l.watchlist}) + ${l.recorded} token recorded + ${l.never} never ranked\n` +
-  `launch radar: blind median miss x${v.missA.toFixed(2)}/x${v.missB.toFixed(2)} vs simple x${v.simpleA.toFixed(2)}/x${v.simpleB.toFixed(2)} on ${v.peers} traded peers\n` +
+  `launch radar: blind median miss x${v.missA.toFixed(2)}/x${v.missB.toFixed(2)} walk x${v.walk.toFixed(2)} vs simple x${v.simpleA.toFixed(2)}/x${v.simpleB.toFixed(2)} on ${v.peers} traded peers; odds Brier ${o.brierA.toFixed(3)}/${o.brierB.toFixed(3)}\n` +
   `launch radar: wrote board.json (${radar.board.length} rows), data.js, dashboard, screenshots (${shots.length}), dossier.json (${Buffer.byteLength(dossier)} bytes)\n`);
