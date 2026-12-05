@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Launch Radar — pre-token protocols ranked by fitted implied value</title>
+<title>Launch Radar v3 — pre-token protocols ranked by fitted implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -11,15 +11,14 @@
   <div class="brand">
     <div class="mark" aria-hidden="true"><span></span></div>
     <div>
-      <h1>Launch Radar</h1>
+      <h1>Launch Radar <span class="v">v3</span></h1>
       <p class="sub">Pre-token protocols ranked by fitted implied value — every term blind-tested, every protocol accounted for.</p>
     </div>
   </div>
   <div class="selfcheck" id="selfcheck">Loading snapshot…</div>
 </header>
 
-<section class="strip" id="integrity" aria-label="Integrity accounting"></section>
-<section class="strip validation" id="validation" aria-label="Model validation"></section>
+<section class="strip" id="strip" aria-label="Integrity and validation"></section>
 
 <main class="layout">
   <section class="board-card">
@@ -61,36 +60,41 @@
     <div>
       <h3>Value model (fitted, not asserted)</h3>
       <p><code>predictLogValue</code> blends two fits on clean traded peers (token recorded, mcap and TVL over $1M):
-      70% an OLS regression of log market cap on log TVL and log chain count, 30% the median log market cap of the
-      15 nearest peers by TVL (same category preferred), plus a bounded 7-day growth term
-      (0.001 log<sub>10</sub> per percent, clamped at ±30%).</p>
-      <p>Terms tested and <strong>dropped</strong> because each made both blind tests worse: category mcap/TVL
-      multiple, protocol age, quadratic TVL. Age still feeds the odds model, where it earns its place.</p>
+      70% an OLS regression of log market cap on log TVL and log chain count capped at 5, plus the
+      economic group's shrunk residual offset; 30% the median log market cap of the 15 nearest peers
+      by TVL (same category preferred); plus a bounded 7-day growth term (0.001 log<sub>10</sub> per
+      percent, clamped at ±30%).</p>
+      <p>Terms tested and <strong>dropped</strong> because each made the blind tests worse: category
+      mcap/TVL multiple, protocol age in the value fit, quadratic TVL, uncapped chain count.
+      No protocol name is hardcoded anywhere in the model.</p>
     </div>
     <div>
-      <h3>Blind tests, two ways</h3>
+      <h3>Blind tests, three ways</h3>
       <p id="method-validation">—</p>
-      <p>The simple baseline is TVL × median peer mcap/TVL — the starter-style model. A term ships only if it
-      improves the median miss in <em>both</em> fold schemes. No protocol name is hardcoded anywhere in the model.</p>
+      <p>The simple baseline is TVL × median peer mcap/TVL — the starter-style model. A term ships
+      only if it improves the median miss in <em>both</em> fold schemes; the walk-forward test
+      (fit oldest 60% of dated peers, test newest 40%) is reported, not hidden.</p>
     </div>
     <div>
       <h3>Token odds from the peer record</h3>
-      <p><code>oddsModel</code> asks: among clean peers, what share record a token? Category rate shrunk toward the
-      global rate. A size/growth/age/chains logistic blend was blind-tested and dropped — it worsened the Brier
-      score in both fold schemes. It is a peer-record rate, not a promise that any token will launch.
-      Expected value = implied × odds.</p>
+      <p id="method-odds">—</p>
+      <p>It is a peer-record rate, not a promise that any token will launch.
+      Expected value = implied × odds. Age earns its place here, in the odds fit —
+      how long a protocol has run with no token recorded is the strongest single signal in the record.</p>
     </div>
     <div>
-      <h3>Farm verdicts, costed</h3>
-      <p>Every plan states cost, minutes and transaction count per step. Net EV/hour uses one stated scenario:
-      a qualifying wallet captures 0.0005% of implied value if a token launches, times odds, minus farm cost,
-      per active hour. Gas budgets are stated assumptions (snapshot carries no fee data): Ethereum $3/tx,
+      <h3>Farm verdicts, costed — with the waterfall</h3>
+      <p>Every plan states cost, minutes and transaction count per step. Net EV/hour uses one stated
+      scenario: a qualifying wallet captures 0.0005% of implied value if a token launches, times odds,
+      minus farm cost, per active hour. The detail view shows that waterfall line by line.
+      Gas budgets are stated assumptions (snapshot carries no fee data): Ethereum $3/tx,
       cheap L2s $0.25/tx, elsewhere $1/tx.</p>
     </div>
   </div>
   <p class="fine">Snapshot: DefiLlama protocols as of <span id="asof">—</span>. “Records no token” means DefiLlama
   carries no token for it — not proof none exists. Implied value is this entry's claim, never make.fun's.
-  Bridges, liquid staking/restaking, wrapped/staked products and CEXs are never ranked: their token already trades.</p>
+  Bridges (including cross-chain), liquid staking/restaking, wrapped/staked products, bridged-BTC forms,
+  versioned redeploys and CEXs are never ranked: their token already trades.</p>
 </section>
 
 <script src="../data.js"></script>
